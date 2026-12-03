@@ -1,4 +1,4 @@
-const CACHE_NAME = 'morax-timestamper-ios-v2';
+const CACHE_NAME = 'morax-timestamper-ios-v3';
 const CORE_ASSETS = [
   '/',
   '/index.html',

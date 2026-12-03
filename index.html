@@ -417,6 +417,9 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
     grid.scrollIntoView({behavior:'smooth',block:'start'});
   });
   document.getElementById('clear').addEventListener('click',async function(){
+    if(!items.length)return;
+    var ok=window.confirm('Kosongkan semua '+items.length+' gambar yang disimpan?');
+    if(!ok)return;
     var btn=this;
     btn.disabled=true;
     items.forEach(function(it){URL.revokeObjectURL(it.url)});
