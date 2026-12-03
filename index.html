@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MORAX timestamper iOS</title>
+<meta name="theme-color" content="#e8a317" id="metaThemeColor">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%B7%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f1ea;--ink:#1d2a26;--accent:#e8a317;--mute:#5d6b66;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="amber"]{--bg:#f3f1ea;--ink:#1d2a26;--accent:#e8a317;--mute:#5d6b66;--card:#fff}
+:root[data-theme="dark"]{--bg:#14201c;--ink:#f1efe6;--accent:#e8a317;--mute:#9db0a8;--card:#1d2d27}
+:root[data-theme="ocean"]{--bg:#eaf3f8;--ink:#17324a;--accent:#2696c7;--mute:#587386;--card:#fff}
+:root[data-theme="emerald"]{--bg:#edf5ef;--ink:#17382a;--accent:#25a36f;--mute:#5b7868;--card:#fff}
+:root[data-theme="rose"]{--bg:#f8edf1;--ink:#482536;--accent:#d95c87;--mute:#876477;--card:#fff}
+:root[data-theme="violet"]{--bg:#f1effa;--ink:#2d2850;--accent:#8870dc;--mute:#706b91;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;padding:20px 16px 60px;max-width:480px;margin:0 auto}
+body.has-bg{background-image:linear-gradient(color-mix(in srgb,var(--bg) 5%,transparent),color-mix(in srgb,var(--bg) 5%,transparent)),var(--user-bg);background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat}
+h1{font-size:28px;margin:8px 0 4px}
+p{color:var(--mute);margin:0 0 16px;line-height:1.5}
+.btn{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:var(--accent);color:#1d1a10;font-size:18px;font-weight:700;text-align:center;cursor:pointer;font-family:inherit}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--accent)}
+.btn.sm{padding:12px;font-size:15px}
+.pick{position:relative;margin-top:10px}
+.pick:first-of-type{margin-top:0}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.custom-panel{margin:0 0 14px;border:1px solid color-mix(in srgb,var(--mute) 30%,transparent);border-radius:12px;background:color-mix(in srgb,var(--card) 78%,transparent);overflow:hidden}
+.custom-panel>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;user-select:none}
+.custom-panel>summary::-webkit-details-marker{display:none}
+.custom-panel>summary::after{content:"＋";font-size:18px;line-height:1;color:var(--mute)}
+.custom-panel[open]>summary::after{content:"−"}
+.custom-content{padding:4px 12px 12px;border-top:1px solid color-mix(in srgb,var(--mute) 22%,transparent)}
+.theme-row{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+.theme-row label{font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.theme-row select{flex:1;min-width:0;width:58%;padding:12px;border-radius:10px;border:1px solid var(--mute);background:var(--card);color:var(--ink);font-size:15px;font-family:inherit}
+.bg-controls{display:flex;gap:8px;margin:0}
+.bg-controls .btn{flex:1}
+#bgFile{display:none}
+#bar{display:none;margin-top:20px}
+#cnt{font-weight:700;margin-bottom:10px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.th{position:relative}
+.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;cursor:pointer}
+.th button{position:absolute;top:4px;right:4px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:15px;line-height:26px;padding:0;cursor:pointer}
+#closeFull{display:none;margin:16px 0 10px}
+#full{display:none;margin-top:10px;scroll-margin-top:16px}
+.full-item{margin:0 0 16px;scroll-margin-top:16px}
+.full-item img{width:100%;height:auto;border-radius:12px;display:block}
+.full-actions{display:flex;gap:8px;margin-top:8px}
+.full-actions .btn{flex:1}
+.hint{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.45}
+</style>
+</head>
+<body>
+<h1>MORAX timestamper</h1>
+
+<details class="custom-panel" id="customizationPanel">
+  <summary>Penyesuaian tema</summary>
+  <div class="custom-content">
+    <div class="theme-row">
+      <label for="theme">Tema aplikasi</label>
+      <select id="theme" aria-label="Tema warna aplikasi">
+        <option value="amber">MORAX Amber</option>
+        <option value="dark">Midnight Dark</option>
+        <option value="ocean">Ocean Blue</option>
+        <option value="emerald">Emerald Green</option>
+        <option value="rose">Rose Pink</option>
+        <option value="violet">Royal Violet</option>
+      </select>
+    </div>
+    <div class="bg-controls">
+      <button class="btn alt sm" id="chooseBg" type="button">Gambar latar</button>
+      <button class="btn alt sm" id="removeBg" type="button" style="display:none">Buang latar</button>
+      <input id="bgFile" type="file" accept="image/*" aria-label="Pilih gambar latar aplikasi">
+    </div>
+  </div>
+</details>
+
+<div class="pick"><div class="btn">Ambil gambar</div><input id="cam" type="file" accept="image/*" capture="environment" aria-label="Ambil gambar"></div>
+
+<div id="bar">
+  <div id="cnt"></div>
+  <button class="btn alt" id="savePhotosBtn" type="button" style="margin-top:10px">Simpan ke Photos / Kongsi</button>
+  <button class="btn alt sm" id="downloadFilesBtn" type="button" style="margin-top:10px">Simpan ke Files (1 per 1)</button>
+  <button class="btn alt sm" id="clear" type="button" style="margin-top:10px">Kosongkan</button>
+  <div class="hint" id="iosHint">Tip iOS: Tekan <strong>Simpan ke Photos / Kongsi</strong> untuk pilih <em>Save Image</em> terus ke galeri Photos.</div>
+  <div id="grid"></div>
+  <button class="btn alt sm" id="closeFull" type="button" aria-label="Tutup paparan semua gambar">Tutup paparan besar ✕</button>
+  <div id="full"></div>
+</div>
+
+<script>
+(function(){
+  var DB=null;
+  var themeSelect=document.getElementById('theme');
+  var themeMeta=document.getElementById('metaThemeColor');
+  var themeColors={amber:'#e8a317',dark:'#e8a317',ocean:'#2696c7',emerald:'#25a36f',rose:'#d95c87',violet:'#8870dc'};
+  function applyTheme(name){
+    if(!themeColors[name])name='amber';
+    document.documentElement.setAttribute('data-theme',name);
+    themeSelect.value=name;
+    themeMeta.setAttribute('content',themeColors[name]);
+    try{localStorage.setItem('morax-ios-theme',name)}catch(e){}
+  }
+  var savedTheme='amber';
+  try{savedTheme=localStorage.getItem('morax-ios-theme')||'amber'}catch(e){}
+  applyTheme(savedTheme);
+  themeSelect.addEventListener('change',function(){applyTheme(this.value)});
+
+  var bgInput=document.getElementById('bgFile');
+  document.getElementById('chooseBg').addEventListener('click',function(){bgInput.click()});
+  bgInput.addEventListener('change',function(){
+    var file=bgInput.files&&bgInput.files[0];bgInput.value='';if(!file)return;
+    if(!file.type||file.type.indexOf('image/')!==0){alert('Sila pilih fail gambar.');return;}
+    var reader=new FileReader();reader.onload=function(){
+      var im=new Image();im.onload=function(){
+        var max=1800,scale=Math.min(1,max/Math.max(im.width,im.height));
+        var c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        c.toBlob(function(blob){if(blob){applyBg(blob);saveBg(blob)}else{applyBg(file);saveBg(file)}},'image/jpeg',0.84);
+      };im.onerror=function(){alert('Gambar tidak dapat dibaca. Cuba gambar lain.');};im.src=reader.result;
+    };reader.readAsDataURL(file);
+  });
+  document.getElementById('removeBg').addEventListener('click',function(){applyBg(null);clearBg()});
+
+  function idb(){return new Promise(function(res){try{var r=indexedDB.open('capmasa_ios',2);r.onupgradeneeded=function(){var db=r.result;if(!db.objectStoreNames.contains('p'))db.createObjectStore('p',{keyPath:'id'});if(!db.objectStoreNames.contains('settings'))db.createObjectStore('settings',{keyPath:'key'})};r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)}}catch(e){res(null)}})}
+  function dbPut(it){if(!DB)return;try{DB.transaction('p','readwrite').objectStore('p').put({id:it.id,blob:it.blob,ts:it.ts,seq:it.seq})}catch(e){}}
+  function dbDel(id){if(!DB)return;try{DB.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}
+  function dbClear(){
+    return new Promise(function(resolve){
+      if(!DB){resolve();return;}
+      try{
+        var tx=DB.transaction('p','readwrite');
+        tx.objectStore('p').clear();
+        tx.oncomplete=function(){resolve()};
+        tx.onerror=function(){resolve()};
+        tx.onabort=function(){resolve()};
+      }catch(e){resolve()}
+    });
+  }
+  function saveBg(blob){if(!DB)return;try{DB.transaction('settings','readwrite').objectStore('settings').put({key:'background',blob:blob})}catch(e){}}
+  function clearBg(){if(!DB)return;try{DB.transaction('settings','readwrite').objectStore('settings').delete('background')}catch(e){}}
+  var bgUrl=null;
+  function applyBg(blob){
+    if(bgUrl){URL.revokeObjectURL(bgUrl);bgUrl=null;}
+    if(blob){bgUrl=URL.createObjectURL(blob);document.body.style.setProperty('--user-bg','url("'+bgUrl+'")');document.body.classList.add('has-bg');document.getElementById('removeBg').style.display='block';}
+    else{document.body.style.removeProperty('--user-bg');document.body.classList.remove('has-bg');document.getElementById('removeBg').style.display='none';}
+  }
+
+  var seqCounter=0,items=[],bar=document.getElementById('bar'),grid=document.getElementById('grid'),full=document.getElementById('full'),cnt=document.getElementById('cnt');
+
+  function pad(n){return n<10?'0'+n:''+n}
+  function fileStampBase(ts){
+    var d=new Date(ts||Date.now());
+    return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+  }
+  function buildFileNames(list){
+    var seen={};
+    return list.map(function(it){
+      var base='MORAX-'+fileStampBase(it.ts);
+      var count=(seen[base]||0)+1;
+      seen[base]=count;
+      return (count===1?base:base+'-'+count)+'.jpg';
+    });
+  }
+
+  function make(file){
+    return new Promise(function(resolve){
+      var when=new Date();
+      var stampMs=when.getTime();
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){
+        var maxSide=2400;
+        var s=Math.min(1,maxSide/Math.max(img.width,img.height)),w=Math.round(img.width*s),h=Math.round(img.height*s);
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        var x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+        var hari=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+        var right=true,bottom=true,col='#ffffff';
+        var m=Math.round(Math.min(w,h)*0.04);
+        var tt=pad(when.getHours())+':'+pad(when.getMinutes())+':'+pad(when.getSeconds());
+        var dt=hari[when.getDay()]+'  |  '+pad(when.getDate())+'/'+pad(when.getMonth()+1)+'/'+when.getFullYear();
+        var fs=Math.max(28,Math.round(Math.min(w*0.44/4.4,h*0.15))),ds=Math.round(fs*0.36);
+        var ax=right?w-m:m;
+        var wf=Math.max(14,Math.round(Math.min(w,h)*0.028)),off=wf*1.6;
+        var dY=bottom?h-m:m+off+fs*0.85+ds*1.5,tY=bottom?h-m-ds*1.5:m+off+fs*0.85,wY=tY-fs*0.85-wf*0.6;
+        x.textAlign=right?'right':'left';x.textBaseline='alphabetic';x.lineJoin='round';
+        function put(s,size,wt,ay){x.font=wt+' '+size+'px Roboto,Arial,Helvetica,sans-serif';x.fillStyle=col;x.fillText(s,ax,ay)}
+        put(tt,fs,'500',tY);
+        put(dt,ds,'normal',dY);
+
+        x.save();x.globalAlpha=0.5;x.font='500 '+wf+'px Roboto,Arial,Helvetica,sans-serif';x.fillStyle='#ffffff';x.textAlign=right?'right':'left';x.textBaseline='alphabetic';x.fillText('MORAX timestamper',ax,wY);x.restore();
+        c.toBlob(function(b){URL.revokeObjectURL(url);resolve(b?{blob:b,ts:stampMs}:null)},'image/jpeg',0.90);
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);resolve(null)};
+      img.src=url;
+    });
+  }
+
+  async function shareItems(targetItems){
+    if(!targetItems||!targetItems.length)return false;
+    if(!navigator.share||typeof File==='undefined')return false;
+    var names=buildFileNames(targetItems);
+    var files=targetItems.map(function(it,idx){
+      return new File([it.blob],names[idx],{type:'image/jpeg',lastModified:it.ts||Date.now()});
+    });
+    if(navigator.canShare&&!navigator.canShare({files:files})){
+      return false;
+    }
+    try{
+      await navigator.share({files:files,title:'MORAX timestamper'});
+      return true;
+    }catch(e){
+      if(e&&e.name==='AbortError')return true;
+      return false;
+    }
+  }
+
+  function downloadSingleItem(item,filename){
+    var a=document.createElement('a');
+    a.href=item.url;
+    a.download=filename;
+    a.style.display='none';
+    document.body.appendChild(a);a.click();a.remove();
+  }
+
+  var closeFull=document.getElementById('closeFull');
+  function showLarge(index){
+    full.style.display='block';
+    closeFull.style.display='block';
+    var target=document.getElementById('large-'+index);
+    if(target){requestAnimationFrame(function(){target.scrollIntoView({behavior:'smooth',block:'start'})})}
+  }
+
+  function render(){
+    grid.innerHTML='';full.innerHTML='';
+    var names=buildFileNames(items);
+    items.forEach(function(it,i){
+      var d=document.createElement('div');d.className='th';
+      var im=document.createElement('img');im.src=it.url;im.alt='Gambar '+(i+1);im.loading='lazy';
+      im.addEventListener('click',function(){showLarge(i)});
+      d.appendChild(im);
+      var b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Buang');
+      b.onclick=function(){URL.revokeObjectURL(it.url);dbDel(it.id);items.splice(i,1);render()};
+      d.appendChild(b);grid.appendChild(d);
+
+      var wrap=document.createElement('div');wrap.className='full-item';wrap.id='large-'+i;
+      var f=document.createElement('img');f.src=it.url;f.alt='Gambar '+(i+1);f.loading='lazy';
+      var act=document.createElement('div');act.className='full-actions';
+      var btnShareOne=document.createElement('button');btnShareOne.type='button';btnShareOne.className='btn alt sm';btnShareOne.textContent='Simpan ke Photos';
+      btnShareOne.addEventListener('click',(function(item){return async function(){
+        var ok=await shareItems([item]);
+        if(!ok)downloadSingleItem(item,names[i]);
+      }})(it));
+      act.appendChild(btnShareOne);
+      wrap.appendChild(f);
+      wrap.appendChild(act);
+      full.appendChild(wrap);
+    });
+    bar.style.display=items.length?'block':'none';
+    cnt.textContent=items.length+' gambar sedia';
+    if(!items.length){full.style.display='none';closeFull.style.display='none';}
+  }
+
+  async function add(files){
+    for(var i=0;i<files.length;i++){
+      var res=await make(files[i]);
+      if(res&&res.blob){
+        seqCounter++;
+        var it2={id:Date.now()+'-'+seqCounter+'-'+Math.random().toString(36).slice(2,7),blob:res.blob,ts:res.ts,seq:seqCounter,url:URL.createObjectURL(res.blob)};
+        items.push(it2);
+        dbPut(it2);
+      }
+    }
+    render();
+  }
+
+  idb().then(function(d){
+    DB=d;if(!d)return;
+    try{var br=d.transaction('settings').objectStore('settings').get('background');br.onsuccess=function(){if(br.result&&br.result.blob)applyBg(br.result.blob)};}catch(e){}
+    try{
+      var rq=d.transaction('p').objectStore('p').getAll();
+      rq.onsuccess=function(){
+        var rows=(rq.result||[]).sort(function(a,b){
+          var sa=typeof a.seq==='number'?a.seq:0;
+          var sb=typeof b.seq==='number'?b.seq:0;
+          if(sa!==sb)return sa-sb;
+          return String(a.id)<String(b.id)?-1:String(a.id)>String(b.id)?1:0;
+        });
+        var have={};items.forEach(function(it){have[it.id]=1});
+        rows.forEach(function(r){
+          if(!have[r.id]&&r.blob){
+            seqCounter=Math.max(seqCounter,typeof r.seq==='number'?r.seq:0);
+            var fallbackTs=Number(String(r.id).split('-')[0])||Date.now();
+            items.push({id:r.id,blob:r.blob,ts:r.ts||fallbackTs,seq:r.seq||0,url:URL.createObjectURL(r.blob)});
+          }
+        });
+        render();
+      };
+    }catch(e){}
+  });
+
+  document.getElementById('cam').addEventListener('change',function(e){var f=Array.from(e.target.files);e.target.value='';add(f)});
+
+  document.getElementById('savePhotosBtn').addEventListener('click',async function(){
+    if(!items.length)return;
+    var ok=await shareItems(items);
+    if(!ok){
+      var names=buildFileNames(items);
+      items.forEach(function(it,i){
+        window.setTimeout(function(){downloadSingleItem(it,names[i]);},i*1400);
+      });
+    }
+  });
+
+  document.getElementById('downloadFilesBtn').addEventListener('click',function(){
+    if(!items.length)return;
+    var names=buildFileNames(items);
+    items.forEach(function(it,i){
+      window.setTimeout(function(){downloadSingleItem(it,names[i]);},i*1400);
+    });
+  });
+
+  closeFull.addEventListener('click',function(){
+    full.style.display='none';
+    closeFull.style.display='none';
+    grid.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  document.getElementById('clear').addEventListener('click',async function(){
+    var btn=this;
+    btn.disabled=true;
+    items.forEach(function(it){URL.revokeObjectURL(it.url)});
+    items=[];
+    render();
+    await dbClear();
+    btn.disabled=false;
+  });
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+</body>
+</html>
