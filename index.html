@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MORAX timestamper iOS</title>
+<title>MORAX timestamper</title>
 <meta name="theme-color" content="#e8a317" id="metaThemeColor">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -12,39 +12,52 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%B7%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#f3f1ea;--ink:#1d2a26;--accent:#e8a317;--mute:#5d6b66;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="amber"]{--bg:#f3f1ea;--ink:#1d2a26;--accent:#e8a317;--mute:#5d6b66;--card:#fff}
-:root[data-theme="dark"]{--bg:#14201c;--ink:#f1efe6;--accent:#e8a317;--mute:#9db0a8;--card:#1d2d27}
-:root[data-theme="ocean"]{--bg:#eaf3f8;--ink:#17324a;--accent:#2696c7;--mute:#587386;--card:#fff}
-:root[data-theme="emerald"]{--bg:#edf5ef;--ink:#17382a;--accent:#25a36f;--mute:#5b7868;--card:#fff}
-:root[data-theme="rose"]{--bg:#f8edf1;--ink:#482536;--accent:#d95c87;--mute:#876477;--card:#fff}
-:root[data-theme="violet"]{--bg:#f1effa;--ink:#2d2850;--accent:#8870dc;--mute:#706b91;--card:#fff}
+:root{--bg:#f3f1ea;--ink:#1d2a26;--accent:#e8a317;--btn-ink:#1d1a10;--mute:#5d6b66;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="amber"]{--bg:#f3f1ea;--ink:#1d2a26;--accent:#e8a317;--btn-ink:#1d1a10;--mute:#5d6b66;--card:#fff}
+:root[data-theme="dark"]{--bg:#14201c;--ink:#f1efe6;--accent:#e8a317;--btn-ink:#1d1a10;--mute:#9db0a8;--card:#1d2d27}
+:root[data-theme="slate"]{--bg:#16181d;--ink:#f1f3f5;--accent:#8b95a5;--btn-ink:#111317;--mute:#9aa3b2;--card:#21252d}
+:root[data-theme="obsidian"]{--bg:#0d0d0f;--ink:#f4f4f5;--accent:#e4e4e7;--btn-ink:#09090b;--mute:#a1a1aa;--card:#18181b}
+:root[data-theme="ocean"]{--bg:#eaf3f8;--ink:#17324a;--accent:#2696c7;--btn-ink:#ffffff;--mute:#587386;--card:#fff}
+:root[data-theme="emerald"]{--bg:#edf5ef;--ink:#17382a;--accent:#25a36f;--btn-ink:#ffffff;--mute:#5b7868;--card:#fff}
+:root[data-theme="rose"]{--bg:#f8edf1;--ink:#482536;--accent:#d95c87;--btn-ink:#ffffff;--mute:#876477;--card:#fff}
+:root[data-theme="violet"]{--bg:#f1effa;--ink:#2d2850;--accent:#8870dc;--btn-ink:#ffffff;--mute:#706b91;--card:#fff}
+:root[data-theme="sunset"]{--bg:#fdf2ec;--ink:#432318;--accent:#ea580c;--btn-ink:#ffffff;--mute:#8c5a4a;--card:#fff}
+:root[data-theme="crimson"]{--bg:#1f1215;--ink:#fce7eb;--accent:#e11d48;--btn-ink:#ffffff;--mute:#cca3ad;--card:#2d191e}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;padding:20px 16px 60px;max-width:480px;margin:0 auto}
-body.has-bg{background-image:linear-gradient(color-mix(in srgb,var(--bg) 5%,transparent),color-mix(in srgb,var(--bg) 5%,transparent)),var(--user-bg);background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Verdana,sans-serif;padding:20px 16px 60px;max-width:480px;margin:0 auto;transition:background-color .2s,color .2s}
+body.has-bg{background-image:linear-gradient(color-mix(in srgb,var(--bg) 5%,transparent),color-mix(in srgb,var(--bg) 5%,transparent)),var(--user-bg);background-size:cover;background-position:center;background-attachment:scroll;background-repeat:no-repeat}
 h1{font-size:28px;margin:8px 0 4px}
 p{color:var(--mute);margin:0 0 16px;line-height:1.5}
-.btn{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:var(--accent);color:#1d1a10;font-size:18px;font-weight:700;text-align:center;cursor:pointer;font-family:inherit}
+.btn{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:var(--accent);color:var(--btn-ink);font-size:18px;font-weight:700;text-align:center;cursor:pointer;font-family:inherit;transition:background-color .15s,color .15s;-webkit-appearance:none}
 .btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--accent)}
 .btn.sm{padding:12px;font-size:15px}
 .pick{position:relative;margin-top:10px}
 .pick:first-of-type{margin-top:0}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
-.custom-panel{margin:0 0 14px;border:1px solid color-mix(in srgb,var(--mute) 30%,transparent);border-radius:12px;background:color-mix(in srgb,var(--card) 78%,transparent);overflow:hidden}
-.custom-panel>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;user-select:none}
+.custom-panel{margin:0 0 14px;border:1px solid color-mix(in srgb,var(--mute) 30%,transparent);border-radius:12px;background:color-mix(in srgb,var(--card) 82%,transparent);overflow:hidden}
+.custom-panel>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;user-select:none;-webkit-user-select:none}
 .custom-panel>summary::-webkit-details-marker{display:none}
 .custom-panel>summary::after{content:"＋";font-size:18px;line-height:1;color:var(--mute)}
 .custom-panel[open]>summary::after{content:"−"}
-.custom-content{padding:4px 12px 12px;border-top:1px solid color-mix(in srgb,var(--mute) 22%,transparent)}
-.theme-row{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
-.theme-row label{font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
-.theme-row select{flex:1;min-width:0;width:58%;padding:12px;border-radius:10px;border:1px solid var(--mute);background:var(--card);color:var(--ink);font-size:15px;font-family:inherit}
+.custom-content{padding:6px 12px 14px;border-top:1px solid color-mix(in srgb,var(--mute) 22%,transparent)}
+.section-lbl{font-size:12px;font-weight:700;color:var(--mute);margin:6px 0 8px;display:block;text-transform:uppercase;letter-spacing:.4px}
+.swatch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:10px;border:2px solid transparent;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-appearance:none}
+.swatch.active{border-color:var(--accent);background:var(--card)}
+.swatch-dot{width:24px;height:24px;border-radius:50%;border:2px solid rgba(128,128,128,.35);display:block}
+.custom-color-box{background:var(--card);border:1px solid color-mix(in srgb,var(--mute) 25%,transparent);border-radius:10px;padding:10px;margin-bottom:12px}
+.color-pickers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cp-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--mute)}
+.cp-item input[type="color"]{width:100%;height:36px;padding:2px;border:1px solid color-mix(in srgb,var(--mute) 35%,transparent);border-radius:8px;background:transparent;cursor:pointer}
+.custom-color-actions{display:flex;gap:8px;margin-top:8px}
+.custom-color-actions .btn{flex:1;padding:9px;font-size:13px}
 .bg-controls{display:flex;gap:8px;margin:0}
 .bg-controls .btn{flex:1}
 #bgFile{display:none}
 #bar{display:none;margin-top:20px}
 #cnt{font-weight:700;margin-bottom:10px}
+.ios-tip{font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.45}
 #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .th{position:relative}
 .th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;cursor:pointer}
@@ -52,31 +65,45 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
 #closeFull{display:none;margin:16px 0 10px}
 #full{display:none;margin-top:10px;scroll-margin-top:16px}
 .full-item{margin:0 0 16px;scroll-margin-top:16px}
-.full-item img{width:100%;height:auto;border-radius:12px;display:block}
-.full-actions{display:flex;gap:8px;margin-top:8px}
-.full-actions .btn{flex:1}
-.hint{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.45}
+.full-item img{width:100%;height:auto;border-radius:12px;display:block;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
 <h1>MORAX timestamper</h1>
 
 <details class="custom-panel" id="customizationPanel">
-  <summary>Penyesuaian tema</summary>
+  <summary>Penyesuaian tema & warna</summary>
   <div class="custom-content">
-    <div class="theme-row">
-      <label for="theme">Tema aplikasi</label>
-      <select id="theme" aria-label="Tema warna aplikasi">
-        <option value="amber">MORAX Amber</option>
-        <option value="dark">Midnight Dark</option>
-        <option value="ocean">Ocean Blue</option>
-        <option value="emerald">Emerald Green</option>
-        <option value="rose">Rose Pink</option>
-        <option value="violet">Royal Violet</option>
-      </select>
+    <span class="section-lbl">Pilihan tema pantas</span>
+    <div class="swatch-grid" id="swatchGrid" role="group" aria-label="Pilihan warna tema">
+      <button type="button" class="swatch" data-preset="amber"><span class="swatch-dot" style="background:linear-gradient(135deg,#f3f1ea 50%,#e8a317 50%)"></span>Amber</button>
+      <button type="button" class="swatch" data-preset="dark"><span class="swatch-dot" style="background:linear-gradient(135deg,#14201c 50%,#e8a317 50%)"></span>Midnight</button>
+      <button type="button" class="swatch" data-preset="slate"><span class="swatch-dot" style="background:linear-gradient(135deg,#16181d 50%,#8b95a5 50%)"></span>Dark Grey</button>
+      <button type="button" class="swatch" data-preset="obsidian"><span class="swatch-dot" style="background:linear-gradient(135deg,#0d0d0f 50%,#e4e4e7 50%)"></span>Mono Black</button>
+      <button type="button" class="swatch" data-preset="ocean"><span class="swatch-dot" style="background:linear-gradient(135deg,#eaf3f8 50%,#2696c7 50%)"></span>Ocean</button>
+      <button type="button" class="swatch" data-preset="emerald"><span class="swatch-dot" style="background:linear-gradient(135deg,#edf5ef 50%,#25a36f 50%)"></span>Emerald</button>
+      <button type="button" class="swatch" data-preset="rose"><span class="swatch-dot" style="background:linear-gradient(135deg,#f8edf1 50%,#d95c87 50%)"></span>Rose</button>
+      <button type="button" class="swatch" data-preset="violet"><span class="swatch-dot" style="background:linear-gradient(135deg,#f1effa 50%,#8870dc 50%)"></span>Violet</button>
+      <button type="button" class="swatch" data-preset="sunset"><span class="swatch-dot" style="background:linear-gradient(135deg,#fdf2ec 50%,#ea580c 50%)"></span>Sunset</button>
+      <button type="button" class="swatch" data-preset="crimson"><span class="swatch-dot" style="background:linear-gradient(135deg,#1f1215 50%,#e11d48 50%)"></span>Crimson</button>
     </div>
+
+    <div class="custom-color-box">
+      <span class="section-lbl" style="margin-top:0">Warna tersuai (Custom)</span>
+      <div class="color-pickers">
+        <label class="cp-item">Butang Utama<input type="color" id="cpAccent" value="#e8a317"></label>
+        <label class="cp-item">Latar Belakang<input type="color" id="cpBg" value="#f3f1ea"></label>
+        <label class="cp-item">Warna Teks<input type="color" id="cpInk" value="#1d2a26"></label>
+      </div>
+      <div class="custom-color-actions">
+        <button type="button" class="btn sm" id="applyCustomColor">Guna warna ini</button>
+        <button type="button" class="btn alt sm" id="resetPresetColor">Set semula</button>
+      </div>
+    </div>
+
+    <span class="section-lbl">Gambar latar</span>
     <div class="bg-controls">
-      <button class="btn alt sm" id="chooseBg" type="button">Gambar latar</button>
+      <button class="btn alt sm" id="chooseBg" type="button">Pilih gambar</button>
       <button class="btn alt sm" id="removeBg" type="button" style="display:none">Buang latar</button>
       <input id="bgFile" type="file" accept="image/*" aria-label="Pilih gambar latar aplikasi">
     </div>
@@ -84,13 +111,13 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
 </details>
 
 <div class="pick"><div class="btn">Ambil gambar</div><input id="cam" type="file" accept="image/*" capture="environment" aria-label="Ambil gambar"></div>
+<div class="pick"><div class="btn alt sm">Pilih dari galeri</div><input id="gal" type="file" accept="image/*" multiple aria-label="Pilih gambar dari galeri"></div>
 
 <div id="bar">
   <div id="cnt"></div>
-  <button class="btn alt" id="savePhotosBtn" type="button" style="margin-top:10px">Simpan ke Photos / Kongsi</button>
-  <button class="btn alt sm" id="downloadFilesBtn" type="button" style="margin-top:10px">Simpan ke Files (1 per 1)</button>
+  <button class="btn alt" id="saveAll" type="button" style="margin-top:10px">Simpan ke Photos / Files</button>
   <button class="btn alt sm" id="clear" type="button" style="margin-top:10px">Kosongkan</button>
-  <div class="hint" id="iosHint">Tip iOS: Tekan <strong>Simpan ke Photos / Kongsi</strong> untuk pilih <em>Save Image</em> terus ke galeri Photos.</div>
+  <p class="ios-tip">Tip iPhone: Tekan gambar kecil untuk paparan besar, kemudian tekan lama pada gambar > <b>Save to Photos</b> jika mahu simpan satu per satu.</p>
   <div id="grid"></div>
   <button class="btn alt sm" id="closeFull" type="button" aria-label="Tutup paparan semua gambar">Tutup paparan besar ✕</button>
   <div id="full"></div>
@@ -99,20 +126,104 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
 <script>
 (function(){
   var DB=null;
-  var themeSelect=document.getElementById('theme');
   var themeMeta=document.getElementById('metaThemeColor');
-  var themeColors={amber:'#e8a317',dark:'#e8a317',ocean:'#2696c7',emerald:'#25a36f',rose:'#d95c87',violet:'#8870dc'};
-  function applyTheme(name){
-    if(!themeColors[name])name='amber';
-    document.documentElement.setAttribute('data-theme',name);
-    themeSelect.value=name;
-    themeMeta.setAttribute('content',themeColors[name]);
-    try{localStorage.setItem('morax-ios-theme',name)}catch(e){}
+  var cpAccent=document.getElementById('cpAccent');
+  var cpBg=document.getElementById('cpBg');
+  var cpInk=document.getElementById('cpInk');
+  var presets={
+    amber:{bg:'#f3f1ea',ink:'#1d2a26',accent:'#e8a317'},
+    dark:{bg:'#14201c',ink:'#f1efe6',accent:'#e8a317'},
+    slate:{bg:'#16181d',ink:'#f1f3f5',accent:'#8b95a5'},
+    obsidian:{bg:'#0d0d0f',ink:'#f4f4f5',accent:'#e4e4e7'},
+    ocean:{bg:'#eaf3f8',ink:'#17324a',accent:'#2696c7'},
+    emerald:{bg:'#edf5ef',ink:'#17382a',accent:'#25a36f'},
+    rose:{bg:'#f8edf1',ink:'#482536',accent:'#d95c87'},
+    violet:{bg:'#f1effa',ink:'#2d2850',accent:'#8870dc'},
+    sunset:{bg:'#fdf2ec',ink:'#432318',accent:'#ea580c'},
+    crimson:{bg:'#1f1215',ink:'#fce7eb',accent:'#e11d48'}
+  };
+
+  function getContrastText(hex){
+    var h=String(hex||'').replace('#','');
+    if(h.length!==6)return '#1d1a10';
+    var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+    var yiq=((r*299)+(g*587)+(b*114))/1000;
+    return yiq>=150?'#141618':'#ffffff';
   }
+  function isDarkHex(hex){
+    var h=String(hex||'').replace('#','');
+    if(h.length!==6)return false;
+    var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+    return (((r*299)+(g*587)+(b*114))/1000)<128;
+  }
+  function clearInlineVars(){
+    var root=document.documentElement.style;
+    ['--bg','--ink','--accent','--btn-ink','--mute','--card'].forEach(function(k){root.removeProperty(k)});
+  }
+  function markActiveSwatch(name){
+    var nodes=document.querySelectorAll('#swatchGrid .swatch');
+    nodes.forEach(function(el){
+      el.classList.toggle('active',el.getAttribute('data-preset')===name);
+    });
+  }
+  function applyPreset(name){
+    if(!presets[name])name='amber';
+    clearInlineVars();
+    document.documentElement.setAttribute('data-theme',name);
+    var p=presets[name];
+    cpAccent.value=p.accent;
+    cpBg.value=p.bg;
+    cpInk.value=p.ink;
+    themeMeta.setAttribute('content',p.accent);
+    markActiveSwatch(name);
+    try{
+      localStorage.setItem('morax-ios-theme',name);
+      localStorage.removeItem('morax-ios-custom-colors');
+    }catch(e){}
+  }
+  function applyCustomColors(cfg){
+    if(!cfg||!cfg.accent||!cfg.bg||!cfg.ink)return;
+    document.documentElement.setAttribute('data-theme','custom');
+    var root=document.documentElement.style;
+    var dark=isDarkHex(cfg.bg);
+    root.setProperty('--bg',cfg.bg);
+    root.setProperty('--ink',cfg.ink);
+    root.setProperty('--accent',cfg.accent);
+    root.setProperty('--btn-ink',getContrastText(cfg.accent));
+    root.setProperty('--mute',dark?'#a1aab3':'#5d6b66');
+    root.setProperty('--card',dark?'#1f2328':'#ffffff');
+    cpAccent.value=cfg.accent;
+    cpBg.value=cfg.bg;
+    cpInk.value=cfg.ink;
+    themeMeta.setAttribute('content',cfg.accent);
+    markActiveSwatch('');
+    try{
+      localStorage.setItem('morax-ios-theme','custom');
+      localStorage.setItem('morax-ios-custom-colors',JSON.stringify(cfg));
+    }catch(e){}
+  }
+
   var savedTheme='amber';
-  try{savedTheme=localStorage.getItem('morax-ios-theme')||'amber'}catch(e){}
-  applyTheme(savedTheme);
-  themeSelect.addEventListener('change',function(){applyTheme(this.value)});
+  var savedCustom=null;
+  try{
+    savedTheme=localStorage.getItem('morax-ios-theme')||'amber';
+    var rawCustom=localStorage.getItem('morax-ios-custom-colors');
+    if(rawCustom)savedCustom=JSON.parse(rawCustom);
+  }catch(e){}
+  if(savedTheme==='custom'&&savedCustom){applyCustomColors(savedCustom);}
+  else{applyPreset(savedTheme);}
+
+  document.getElementById('swatchGrid').addEventListener('click',function(e){
+    var btn=e.target.closest('.swatch');
+    if(!btn)return;
+    applyPreset(btn.getAttribute('data-preset'));
+  });
+  document.getElementById('applyCustomColor').addEventListener('click',function(){
+    applyCustomColors({accent:cpAccent.value,bg:cpBg.value,ink:cpInk.value});
+  });
+  document.getElementById('resetPresetColor').addEventListener('click',function(){
+    applyPreset('amber');
+  });
 
   var bgInput=document.getElementById('bgFile');
   document.getElementById('chooseBg').addEventListener('click',function(){bgInput.click()});
@@ -191,11 +302,11 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
         var wf=Math.max(14,Math.round(Math.min(w,h)*0.028)),off=wf*1.6;
         var dY=bottom?h-m:m+off+fs*0.85+ds*1.5,tY=bottom?h-m-ds*1.5:m+off+fs*0.85,wY=tY-fs*0.85-wf*0.6;
         x.textAlign=right?'right':'left';x.textBaseline='alphabetic';x.lineJoin='round';
-        function put(s,size,wt,ay){x.font=wt+' '+size+'px Roboto,Arial,Helvetica,sans-serif';x.fillStyle=col;x.fillText(s,ax,ay)}
+        function put(s,size,wt,ay){x.font=wt+' '+size+'px -apple-system,Helvetica,Arial,sans-serif';x.fillStyle=col;x.fillText(s,ax,ay)}
         put(tt,fs,'500',tY);
         put(dt,ds,'normal',dY);
 
-        x.save();x.globalAlpha=0.5;x.font='500 '+wf+'px Roboto,Arial,Helvetica,sans-serif';x.fillStyle='#ffffff';x.textAlign=right?'right':'left';x.textBaseline='alphabetic';x.fillText('MORAX timestamper',ax,wY);x.restore();
+        x.save();x.globalAlpha=0.5;x.font='500 '+wf+'px -apple-system,Helvetica,Arial,sans-serif';x.fillStyle='#ffffff';x.textAlign=right?'right':'left';x.textBaseline='alphabetic';x.fillText('MORAX timestamper',ax,wY);x.restore();
         c.toBlob(function(b){URL.revokeObjectURL(url);resolve(b?{blob:b,ts:stampMs}:null)},'image/jpeg',0.90);
       };
       img.onerror=function(){URL.revokeObjectURL(url);resolve(null)};
@@ -203,31 +314,31 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
     });
   }
 
-  async function shareItems(targetItems){
-    if(!targetItems||!targetItems.length)return false;
-    if(!navigator.share||typeof File==='undefined')return false;
-    var names=buildFileNames(targetItems);
-    var files=targetItems.map(function(it,idx){
-      return new File([it.blob],names[idx],{type:'image/jpeg',lastModified:it.ts||Date.now()});
+  async function saveIosFiles(list){
+    if(!list||!list.length)return;
+    var names=buildFileNames(list);
+    if(navigator.canShare && navigator.share){
+      try{
+        var files=list.map(function(it,i){
+          return new File([it.blob],names[i],{type:'image/jpeg',lastModified:it.ts||Date.now()});
+        });
+        if(navigator.canShare({files:files})){
+          await navigator.share({files:files,title:'MORAX timestamper'});
+          return;
+        }
+      }catch(e){
+        if(e&&e.name==='AbortError')return;
+      }
+    }
+    list.forEach(function(it,i){
+      window.setTimeout(function(){
+        var a=document.createElement('a');
+        a.href=it.url;
+        a.download=names[i];
+        a.style.display='none';
+        document.body.appendChild(a);a.click();a.remove();
+      },i*500);
     });
-    if(navigator.canShare&&!navigator.canShare({files:files})){
-      return false;
-    }
-    try{
-      await navigator.share({files:files,title:'MORAX timestamper'});
-      return true;
-    }catch(e){
-      if(e&&e.name==='AbortError')return true;
-      return false;
-    }
-  }
-
-  function downloadSingleItem(item,filename){
-    var a=document.createElement('a');
-    a.href=item.url;
-    a.download=filename;
-    a.style.display='none';
-    document.body.appendChild(a);a.click();a.remove();
   }
 
   var closeFull=document.getElementById('closeFull');
@@ -240,7 +351,6 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
 
   function render(){
     grid.innerHTML='';full.innerHTML='';
-    var names=buildFileNames(items);
     items.forEach(function(it,i){
       var d=document.createElement('div');d.className='th';
       var im=document.createElement('img');im.src=it.url;im.alt='Gambar '+(i+1);im.loading='lazy';
@@ -252,15 +362,7 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
 
       var wrap=document.createElement('div');wrap.className='full-item';wrap.id='large-'+i;
       var f=document.createElement('img');f.src=it.url;f.alt='Gambar '+(i+1);f.loading='lazy';
-      var act=document.createElement('div');act.className='full-actions';
-      var btnShareOne=document.createElement('button');btnShareOne.type='button';btnShareOne.className='btn alt sm';btnShareOne.textContent='Simpan ke Photos';
-      btnShareOne.addEventListener('click',(function(item){return async function(){
-        var ok=await shareItems([item]);
-        if(!ok)downloadSingleItem(item,names[i]);
-      }})(it));
-      act.appendChild(btnShareOne);
       wrap.appendChild(f);
-      wrap.appendChild(act);
       full.appendChild(wrap);
     });
     bar.style.display=items.length?'block':'none';
@@ -307,32 +409,13 @@ p{color:var(--mute);margin:0 0 16px;line-height:1.5}
   });
 
   document.getElementById('cam').addEventListener('change',function(e){var f=Array.from(e.target.files);e.target.value='';add(f)});
-
-  document.getElementById('savePhotosBtn').addEventListener('click',async function(){
-    if(!items.length)return;
-    var ok=await shareItems(items);
-    if(!ok){
-      var names=buildFileNames(items);
-      items.forEach(function(it,i){
-        window.setTimeout(function(){downloadSingleItem(it,names[i]);},i*1400);
-      });
-    }
-  });
-
-  document.getElementById('downloadFilesBtn').addEventListener('click',function(){
-    if(!items.length)return;
-    var names=buildFileNames(items);
-    items.forEach(function(it,i){
-      window.setTimeout(function(){downloadSingleItem(it,names[i]);},i*1400);
-    });
-  });
-
+  document.getElementById('gal').addEventListener('change',function(e){var f=Array.from(e.target.files);e.target.value='';add(f)});
+  document.getElementById('saveAll').addEventListener('click',function(){saveIosFiles(items)});
   closeFull.addEventListener('click',function(){
     full.style.display='none';
     closeFull.style.display='none';
     grid.scrollIntoView({behavior:'smooth',block:'start'});
   });
-
   document.getElementById('clear').addEventListener('click',async function(){
     var btn=this;
     btn.disabled=true;
